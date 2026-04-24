@@ -580,6 +580,178 @@ h2 {
   text-align: center;
 }
 
+/* Focus blocks */
+.focus-section { margin-bottom: 28px; }
+.focus-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 16px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.focus-section-head h2 { font-style: italic; }
+.focus-section-add {
+  padding: 8px 16px;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  color: var(--warm-gray);
+  border: 1px dashed var(--sand-dark);
+  border-radius: 999px;
+  background: transparent;
+  transition: all 0.15s;
+}
+.focus-section-add:hover { color: var(--terracotta); border-color: var(--terracotta); }
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+.focus-card {
+  background: var(--warm-white);
+  border: 1px solid var(--sand-dark);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s;
+}
+.focus-card:hover { border-color: var(--sand-dark); }
+.focus-strip { height: 4px; background: var(--warm-gray); }
+.focus-body { padding: 16px 18px 14px; flex: 1; display: flex; flex-direction: column; }
+.focus-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.focus-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--charcoal);
+  line-height: 1.25;
+  cursor: pointer;
+}
+.focus-title:hover { color: var(--terracotta); }
+.focus-edit-btn {
+  font-size: 14px;
+  color: var(--light-gray);
+  padding: 0 4px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+.focus-card:hover .focus-edit-btn { opacity: 1; }
+.focus-edit-btn:hover { color: var(--terracotta); }
+.focus-sub {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.focus-items {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 6px;
+  flex: 1;
+}
+.focus-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 13px;
+  line-height: 1.45;
+  border-top: 1px dashed var(--sand);
+}
+.focus-item:first-child { border-top: none; padding-top: 2px; }
+.focus-checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid var(--sand-dark);
+  flex-shrink: 0;
+  margin-top: 2px;
+  background: var(--warm-white);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.15s;
+  padding: 0;
+}
+.focus-item.done .focus-checkbox {
+  background: var(--olive);
+  border-color: var(--olive);
+}
+.focus-item.done .focus-checkbox::after {
+  content: '✓';
+  color: var(--warm-white);
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.focus-item-text {
+  flex: 1;
+  color: var(--charcoal);
+  cursor: pointer;
+}
+.focus-item-text:hover { color: var(--terracotta); }
+.focus-item.done .focus-item-text {
+  text-decoration: line-through;
+  color: var(--light-gray);
+}
+.focus-item-del {
+  opacity: 0;
+  font-size: 16px;
+  color: var(--light-gray);
+  padding: 0 2px;
+  line-height: 1;
+  margin-top: 1px;
+  transition: opacity 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+.focus-item:hover .focus-item-del { opacity: 1; }
+.focus-item-del:hover { color: var(--terracotta); }
+.focus-add-item {
+  display: flex;
+  gap: 6px;
+  padding-top: 10px;
+  margin-top: 6px;
+  border-top: 1px dashed var(--sand-dark);
+}
+.focus-add-item input {
+  flex: 1;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+.focus-add-item button {
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--terracotta);
+  border: 1px solid var(--terracotta);
+  background: transparent;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.15s;
+  letter-spacing: 0.3px;
+}
+.focus-add-item button:hover { background: var(--terracotta); color: var(--warm-white); }
+.focus-empty-hint {
+  font-size: 11px;
+  color: var(--light-gray);
+  font-style: italic;
+  padding: 4px 0 2px;
+  line-height: 1.5;
+}
+
 .footer {
   margin-top: 48px;
   padding-top: 20px;
@@ -670,6 +842,18 @@ h2 {
     </div>
   </div>
 
+  <!-- FOCUS BLOCKS -->
+  <div class="focus-section">
+    <div class="focus-section-head">
+      <div>
+        <div class="overline">Фокусы мая</div>
+        <h2>По чему ты живёшь этот месяц</h2>
+      </div>
+      <button class="focus-section-add" id="addFocusBtn">+ фокус</button>
+    </div>
+    <div class="focus-grid" id="focusGrid"></div>
+  </div>
+
   <!-- CONTRIBUTIONS -->
   <div class="contrib-section">
     <div class="card-title"><h2>Вклады — что я уже сделала</h2></div>
@@ -723,6 +907,31 @@ h2 {
       <button class="btn-danger" id="evDeleteBtn">Удалить</button>
       <button class="btn-secondary" data-close="eventModal">Отмена</button>
       <button class="btn-primary" id="evSaveBtn">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOCUS MODAL -->
+<div class="modal-backdrop" id="focusModal">
+  <div class="modal">
+    <button class="modal-close" data-close="focusModal">×</button>
+    <h2 id="focusModalTitle">Фокус</h2>
+    <div class="form-row">
+      <label>Название</label>
+      <input type="text" id="fcTitle" placeholder="напр., Запуск Bootcamp">
+    </div>
+    <div class="form-row">
+      <label>Подзаголовок (необязательно)</label>
+      <input type="text" id="fcSubtitle" placeholder="напр., до 11 мая · продажи и контент">
+    </div>
+    <div class="form-row">
+      <label>Нить (задаёт цвет полосы)</label>
+      <div class="thread-select" id="fcThreadSelect"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-danger" id="fcDeleteBtn">Удалить</button>
+      <button class="btn-secondary" data-close="focusModal">Отмена</button>
+      <button class="btn-primary" id="fcSaveBtn">Сохранить</button>
     </div>
   </div>
 </div>
@@ -781,7 +990,108 @@ const DEFAULT_STATE = {
   ],
   contributions: [],
   questionOfMonth: '',
-  currentMonth: { year: 2026, month: 4 }
+  currentMonth: { year: 2026, month: 4 },
+  focusBlocks: [
+    {
+      id: 'f1', threadId: 't1',
+      title: 'Запуск Bootcamp',
+      subtitle: 'до 11 мая · продажи и контент',
+      items: [
+        { id: 'fi1', text: 'Креативная механика продаж — каждый день', done: false },
+        { id: 'fi2', text: 'Контент изнутри: зачем, для кого, почему сейчас', done: false },
+        { id: 'fi3', text: 'Съёмки дома — новые форматы', done: false },
+        { id: 'fi4', text: 'Коллаборации: команда, маркетинг, продукт', done: false },
+        { id: 'fi5', text: 'Привлечь новую аудиторию', done: false }
+      ]
+    },
+    {
+      id: 'f2', threadId: 't2',
+      title: 'Поддержка потока Bootcamp',
+      subtitle: 'с 11 мая · первый поток',
+      items: [
+        { id: 'fi6', text: 'Ритм встреч с командой на потоке', done: false },
+        { id: 'fi7', text: 'Истории участниц — контент изнутри', done: false },
+        { id: 'fi8', text: 'Докрутка по живой обратной связи', done: false },
+        { id: 'fi9', text: 'Заметки для следующего потока', done: false }
+      ]
+    },
+    {
+      id: 'f3', threadId: 't4',
+      title: 'Тело к лету',
+      subtitle: 'форма · железо · серфинг',
+      items: [
+        { id: 'fi10', text: 'Тренировки с железом — с тренером Bootcamp', done: false },
+        { id: 'fi11', text: 'Серфинг по окнам', done: false },
+        { id: 'fi12', text: 'Сон до 23:00', done: false },
+        { id: 'fi13', text: 'Белок и вода — в каждый день', done: false }
+      ]
+    },
+    {
+      id: 'f4', threadId: 't3',
+      title: 'Время с братом',
+      subtitle: '10–20 мая · quality time',
+      items: [
+        { id: 'fi14', text: 'Совместные утренние тренировки', done: false },
+        { id: 'fi15', text: 'Один длинный разговор — про главное', done: false },
+        { id: 'fi16', text: 'Что показать на острове', done: false },
+        { id: 'fi17', text: 'Семейный ужин, все вместе', done: false }
+      ]
+    },
+    {
+      id: 'f5', threadId: null,
+      title: 'Семья и дети',
+      subtitle: 'ДР 8 мая · quality time',
+      items: [
+        { id: 'fi18', text: 'День рождения ребёнка — 8 мая', done: false },
+        { id: 'fi19', text: 'Час в день без телефона — с детьми', done: false },
+        { id: 'fi20', text: 'Летнее путешествие: маршрут и билеты', done: false },
+        { id: 'fi21', text: 'Выходной целиком с детьми', done: false }
+      ]
+    },
+    {
+      id: 'f6', threadId: 't6',
+      title: 'Контент из дома',
+      subtitle: 'Instagram · новые форматы',
+      items: [
+        { id: 'fi22', text: 'Серия съёмок в мае', done: false },
+        { id: 'fi23', text: 'Один новый формат — попробовать', done: false },
+        { id: 'fi24', text: 'Сторителлинг про Bootcamp', done: false },
+        { id: 'fi25', text: 'План публикаций на неделю', done: false }
+      ]
+    },
+    {
+      id: 'f7', threadId: 't5',
+      title: 'Концерты Alai Oli',
+      subtitle: 'анонсы и билеты',
+      items: [
+        { id: 'fi26', text: 'Даты концертов — финализировать', done: false },
+        { id: 'fi27', text: 'Запустить продажу билетов', done: false },
+        { id: 'fi28', text: 'Тизеры для соцсетей', done: false },
+        { id: 'fi29', text: 'Разогрев аудитории — сторис, посты', done: false }
+      ]
+    },
+    {
+      id: 'f8', threadId: 't8',
+      title: 'Both/And Thinking',
+      subtitle: 'дочитать в мае',
+      items: [
+        { id: 'fi30', text: 'Читать 2 главы в неделю', done: false },
+        { id: 'fi31', text: 'Выписки в заметки', done: false },
+        { id: 'fi32', text: 'Что применить в Bootcamp', done: false }
+      ]
+    },
+    {
+      id: 'f9', threadId: 't7',
+      title: 'Виллу сдать и улететь',
+      subtitle: 'конец месяца · логистика',
+      items: [
+        { id: 'fi33', text: 'Листинг виллы', done: false },
+        { id: 'fi34', text: 'Уточнить точную дату полёта', done: false },
+        { id: 'fi35', text: 'Документы и билеты', done: false },
+        { id: 'fi36', text: 'Собираться заранее, не в последний день', done: false }
+      ]
+    }
+  ]
 };
 
 function loadState() {
@@ -843,6 +1153,7 @@ function renderAll() {
   renderCalendar();
   renderPrinciples();
   renderQuestions();
+  renderFocusBlocks();
   renderContributions();
   updateContribThreadSelect();
 }
@@ -1086,6 +1397,207 @@ function addContribution() {
   document.getElementById('contribText').value = '';
   saveState();
   renderContributions();
+}
+
+// ========== Focus blocks ==========
+function renderFocusBlocks() {
+  const grid = document.getElementById('focusGrid');
+  grid.innerHTML = '';
+  if (!state.focusBlocks) state.focusBlocks = [];
+  state.focusBlocks.forEach(fb => {
+    const thread = state.threads.find(t => t.id === fb.threadId);
+    const stripColor = thread ? thread.color : '#B5AFA7';
+
+    const card = document.createElement('div');
+    card.className = 'focus-card';
+
+    const strip = document.createElement('div');
+    strip.className = 'focus-strip';
+    strip.style.background = stripColor;
+    card.appendChild(strip);
+
+    const body = document.createElement('div');
+    body.className = 'focus-body';
+
+    const head = document.createElement('div');
+    head.className = 'focus-head';
+    const title = document.createElement('div');
+    title.className = 'focus-title';
+    title.textContent = fb.title;
+    title.onclick = () => openFocusModal(fb.id);
+    const edit = document.createElement('button');
+    edit.className = 'focus-edit-btn';
+    edit.innerHTML = '✎';
+    edit.title = 'редактировать блок';
+    edit.onclick = () => openFocusModal(fb.id);
+    head.appendChild(title);
+    head.appendChild(edit);
+    body.appendChild(head);
+
+    if (fb.subtitle) {
+      const sub = document.createElement('div');
+      sub.className = 'focus-sub';
+      sub.textContent = fb.subtitle;
+      body.appendChild(sub);
+    }
+
+    const itemsWrap = document.createElement('div');
+    itemsWrap.className = 'focus-items';
+    if (!fb.items || fb.items.length === 0) {
+      const hint = document.createElement('div');
+      hint.className = 'focus-empty-hint';
+      hint.textContent = 'пока пусто — добавь первый пункт ниже';
+      itemsWrap.appendChild(hint);
+    } else {
+      fb.items.forEach(it => {
+        const row = document.createElement('div');
+        row.className = 'focus-item' + (it.done ? ' done' : '');
+        const cb = document.createElement('button');
+        cb.className = 'focus-checkbox';
+        cb.onclick = () => toggleFocusItem(fb.id, it.id);
+        const txt = document.createElement('span');
+        txt.className = 'focus-item-text';
+        txt.textContent = it.text;
+        txt.onclick = () => editFocusItem(fb.id, it.id);
+        const del = document.createElement('button');
+        del.className = 'focus-item-del';
+        del.textContent = '×';
+        del.onclick = () => deleteFocusItem(fb.id, it.id);
+        row.appendChild(cb);
+        row.appendChild(txt);
+        row.appendChild(del);
+        itemsWrap.appendChild(row);
+      });
+    }
+    body.appendChild(itemsWrap);
+
+    const addWrap = document.createElement('div');
+    addWrap.className = 'focus-add-item';
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.placeholder = '+ добавить пункт';
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); if (inp.value.trim()) { addFocusItem(fb.id, inp.value.trim()); inp.value = ''; } }
+    });
+    const btn = document.createElement('button');
+    btn.textContent = '+';
+    btn.onclick = () => { if (inp.value.trim()) { addFocusItem(fb.id, inp.value.trim()); inp.value = ''; } };
+    addWrap.appendChild(inp);
+    addWrap.appendChild(btn);
+    body.appendChild(addWrap);
+
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+}
+
+function addFocusItem(focusId, text) {
+  const fb = state.focusBlocks.find(x => x.id === focusId);
+  if (!fb) return;
+  if (!fb.items) fb.items = [];
+  fb.items.push({ id: uid(), text, done: false });
+  saveState();
+  renderFocusBlocks();
+}
+
+function toggleFocusItem(focusId, itemId) {
+  const fb = state.focusBlocks.find(x => x.id === focusId);
+  if (!fb) return;
+  const it = fb.items.find(x => x.id === itemId);
+  if (!it) return;
+  it.done = !it.done;
+  saveState();
+  renderFocusBlocks();
+}
+
+function editFocusItem(focusId, itemId) {
+  const fb = state.focusBlocks.find(x => x.id === focusId);
+  if (!fb) return;
+  const it = fb.items.find(x => x.id === itemId);
+  if (!it) return;
+  const v = prompt('редактировать пункт:', it.text);
+  if (v !== null && v.trim()) {
+    it.text = v.trim();
+    saveState();
+    renderFocusBlocks();
+  }
+}
+
+function deleteFocusItem(focusId, itemId) {
+  const fb = state.focusBlocks.find(x => x.id === focusId);
+  if (!fb) return;
+  fb.items = fb.items.filter(x => x.id !== itemId);
+  saveState();
+  renderFocusBlocks();
+}
+
+let editingFocusId = null;
+
+function openFocusModal(id) {
+  editingFocusId = id;
+  const fb = id ? state.focusBlocks.find(x => x.id === id) : null;
+  document.getElementById('focusModalTitle').textContent = fb ? 'Фокус' : 'Новый фокус';
+  document.getElementById('fcTitle').value = fb ? fb.title : '';
+  document.getElementById('fcSubtitle').value = fb && fb.subtitle ? fb.subtitle : '';
+  renderFocusThreadSelect(fb ? fb.threadId : null);
+  document.getElementById('fcDeleteBtn').style.display = fb ? 'inline-block' : 'none';
+  openModal('focusModal');
+  setTimeout(() => document.getElementById('fcTitle').focus(), 50);
+}
+
+function renderFocusThreadSelect(currentId) {
+  const sel = document.getElementById('fcThreadSelect');
+  sel.innerHTML = '';
+  const none = document.createElement('button');
+  none.className = 'thread-select-chip none' + (!currentId ? ' selected' : '');
+  none.textContent = 'без нити';
+  none.dataset.threadId = '';
+  none.onclick = () => {
+    document.querySelectorAll('#fcThreadSelect .thread-select-chip').forEach(c => c.classList.toggle('selected', c.dataset.threadId === ''));
+  };
+  sel.appendChild(none);
+  state.threads.forEach(t => {
+    const chip = document.createElement('button');
+    chip.className = 'thread-select-chip' + (currentId === t.id ? ' selected' : '');
+    chip.dataset.threadId = t.id;
+    chip.innerHTML = '<span class="dot" style="background:' + t.color + '"></span>' + escapeHtml(t.name);
+    chip.onclick = () => {
+      document.querySelectorAll('#fcThreadSelect .thread-select-chip').forEach(c => c.classList.toggle('selected', c.dataset.threadId === t.id));
+    };
+    sel.appendChild(chip);
+  });
+}
+
+function getSelectedFocusThreadId() {
+  const sel = document.querySelector('#fcThreadSelect .thread-select-chip.selected');
+  return sel && sel.dataset.threadId ? sel.dataset.threadId : null;
+}
+
+function saveFocusBlock() {
+  const title = document.getElementById('fcTitle').value.trim();
+  if (!title) { alert('нужно название'); return; }
+  const subtitle = document.getElementById('fcSubtitle').value.trim();
+  const threadId = getSelectedFocusThreadId();
+  if (editingFocusId) {
+    const fb = state.focusBlocks.find(x => x.id === editingFocusId);
+    if (fb) { fb.title = title; fb.subtitle = subtitle; fb.threadId = threadId; }
+  } else {
+    state.focusBlocks.push({ id: uid(), title, subtitle, threadId, items: [] });
+  }
+  editingFocusId = null;
+  saveState();
+  renderFocusBlocks();
+  closeModal('focusModal');
+}
+
+function deleteFocusBlock() {
+  if (!editingFocusId) return;
+  if (!confirm('удалить фокус вместе со всеми его пунктами?')) return;
+  state.focusBlocks = state.focusBlocks.filter(x => x.id !== editingFocusId);
+  editingFocusId = null;
+  saveState();
+  renderFocusBlocks();
+  closeModal('focusModal');
 }
 
 // ========== Modals ==========
@@ -1355,6 +1867,9 @@ document.getElementById('evDeleteBtn').onclick = deleteEvent;
 document.getElementById('thSaveBtn').onclick = saveThread;
 document.getElementById('thDeleteBtn').onclick = deleteThread;
 document.getElementById('newEventFromDayBtn').onclick = openNewEventForm;
+document.getElementById('addFocusBtn').onclick = () => openFocusModal(null);
+document.getElementById('fcSaveBtn').onclick = saveFocusBlock;
+document.getElementById('fcDeleteBtn').onclick = deleteFocusBlock;
 
 document.getElementById('prevMonth').onclick = () => changeMonth(-1);
 document.getElementById('nextMonth').onclick = () => changeMonth(1);
@@ -1364,7 +1879,7 @@ document.getElementById('todayBtn').onclick = goToday;
 document.querySelectorAll('[data-close]').forEach(btn => {
   btn.onclick = () => closeModal(btn.dataset.close);
 });
-['dayModal','eventModal','threadModal'].forEach(id => {
+['dayModal','eventModal','threadModal','focusModal'].forEach(id => {
   document.getElementById(id).addEventListener('click', e => {
     if (e.target.id === id) closeModal(id);
   });
@@ -1373,7 +1888,7 @@ document.querySelectorAll('[data-close]').forEach(btn => {
 // Esc closes modals
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    ['dayModal','eventModal','threadModal'].forEach(id => closeModal(id));
+    ['dayModal','eventModal','threadModal','focusModal'].forEach(id => closeModal(id));
   }
 });
 
